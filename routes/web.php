@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::redirect('/home', '/dashboard');
 
     // Transaksi parkir - admin & petugas
     Route::get('/tiket', [TicketController::class, 'active'])->name('tickets.active');
