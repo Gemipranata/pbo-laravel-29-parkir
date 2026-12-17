@@ -37,6 +37,17 @@
                 <i class="bi bi-clock"></i> Kendaraan sudah parkir selama <strong>{{ $ticket->check_in_at->diffForHumans() }}</strong>.
                 Biaya akan dihitung otomatis sesuai tarif {{ $ticket->vehicle->typeLabel() }}.
             </div>
+            @if($feeEstimate)
+            <div class="card bg-light border-0 p-3 mb-3 small">
+                <div class="d-flex justify-content-between"><span>Biaya dasar</span><span>Rp {{ number_format($feeEstimate['base_fee'],0,',','.') }}</span></div>
+                <div class="d-flex justify-content-between"><span>Durasi (dibulatkan {{ $feeEstimate['hours'] }} jam)</span><span>Rp {{ number_format($feeEstimate['hourly_total'],0,',','.') }}</span></div>
+                @if($feeEstimate['overtime_hours'] > 0)
+                <div class="d-flex justify-content-between text-danger"><span>Lembur {{ $feeEstimate['overtime_hours'] }} jam</span><span>Rp {{ number_format($feeEstimate['overtime_fee'],0,',','.') }}</span></div>
+                @endif
+                <hr class="my-2">
+                <div class="d-flex justify-content-between fw-bold"><span>Estimasi Total</span><span class="text-success">{{ $feeEstimate['formatted_total'] }}</span></div>
+            </div>
+            @endif
             <form method="POST" action="{{ route('tickets.checkout', $ticket) }}">
                 @csrf
                 <div class="mb-3">

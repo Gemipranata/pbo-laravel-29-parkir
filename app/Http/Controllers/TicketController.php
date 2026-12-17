@@ -17,6 +17,7 @@ class TicketController extends Controller
     public function __construct(
         private ParkingTransactionService $transactionService,
         private ParkingCapacityManager $capacityManager,
+        private \App\Domain\Parking\ParkingFeeCalculator $feeCalculator,
     ) {}
 
     /**
@@ -94,7 +95,19 @@ class TicketController extends Controller
     public function show(ParkingTicket $ticket)
     {
         $ticket->load(['vehicle', 'parkingArea', 'user', 'payment']);
-        return view('tickets.show', compact('ticket'));
+
+        // Estimasi biaya berjalan untuk tiket aktif (hitung s/d saat ini)
+        $feeEstimate = null;
+        if ($ticket->isActive()) {
+            $rate = \App\Models\ParkingRate::findActiveForType($ticket->vehicle->vehicle_type);
+            if ($rate) {
+                $minutes = (int) $ticket->check_in_at->diffInMinutes(now());
+                $feeEstimate = $this->feeCalculator->breakdown($minutes, $rate);
+                $feeEstimate['formatted_total'] = $this->feeCalculator->formattedTotal($minutes, $rate);
+            }
+        }
+
+        return view('tickets.show', compact('ticket', 'feeEstimate'));
     }
 
     /**

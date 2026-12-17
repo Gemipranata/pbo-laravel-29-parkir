@@ -11,7 +11,7 @@ use InvalidArgumentException;
  * Menghitung biaya parkir berdasarkan tarif dan durasi.
  * Mengimplementasikan TariffCalculatorInterface (interface).
  */
-class ParkingFeeCalculator implements TariffCalculatorInterface
+final class ParkingFeeCalculator implements TariffCalculatorInterface
 {
     use FormatsCurrency;
 
@@ -57,5 +57,13 @@ class ParkingFeeCalculator implements TariffCalculatorInterface
             'overtime_fee' => $rate->max_hours !== null ? max(0, $hours - $rate->max_hours) * (float) $rate->overtime_fee : 0,
             'total' => $this->calculateFee($durationMinutes, $rate),
         ];
+    }
+
+    /**
+     * Total biaya yang sudah diformat Rupiah (memakai trait FormatsCurrency).
+     */
+    public function formattedTotal(int $durationMinutes, ParkingRate $rate): string
+    {
+        return $this->formatRupiah($this->calculateFee($durationMinutes, $rate));
     }
 }
