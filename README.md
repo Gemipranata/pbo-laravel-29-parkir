@@ -60,7 +60,7 @@ Aplikasi website **Sistem Manajemen Parkir** yang dibangun dengan Laravel untuk 
 | 6 | Polymorphism | Override `getTariffCategory()`, `describe()`, `estimatedSlotSize()` di tiap subclass |
 | 7 | Abstraction | `ParkingVehicle` abstract dengan abstract method `getTariffCategory()` & `describe()` |
 | 8 | Interface | `App\Interfaces\TariffCalculatorInterface` diimplementasikan `ParkingFeeCalculator` |
-| 9 | Static, Final, Trait | Trait `FormatsCurrency` & `TracksLifecycle`; method static `ParkingVehicle::fromModel()`, `ParkingRate::findActiveForType()` |
+| 9 | Static, Final, Trait | Class `final` `ParkingFeeCalculator`; method static `ParkingVehicle::fromModel()`, `ParkingRate::findActiveForType()`; trait `FormatsCurrency` (format Rupiah) & `TracksLifecycle` (logging `__construct`/`__destruct`) |
 | 10 | Exception Handling | `ParkingAreaFullException`, `VehicleAlreadyParkedException`, `ParkingTicketNotFoundException`, `InvalidParkingTransactionException` + try-catch di controller |
 | 11 | Relasi Objek & Database | Custom domain object ↔ Eloquent via `ParkingVehicle::fromModel()`; relasi model lengkap |
 | 12 | MVC & Service Layer | routes → controllers → `ParkingTransactionService`/`ParkingCapacityManager` → domain classes → models → views |
@@ -117,7 +117,14 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Aplikasi tersedia di `http://127.0.0.1:8000`
+Aplikasi tersedia di `http://127.0.0.1:8000` atau via Apache XAMPP di
+`http://localhost/pbo-laravel-29-parkir/public`
+
+### Konfigurasi XAMPP (terverifikasi di XAMPP 8.5 / PHP 8.5.13, MariaDB 10.11)
+
+- Pastikan `C:\xampp14\php` ada di PATH Windows agar `php` dan `composer` memakai PHP XAMPP.
+- Database `db_pbo_parkir` dibuat otomatis via `php artisan migrate --seed` (MySQL root tanpa password default XAMPP).
+- Tidak ada konfigurasi virtual host khusus; akses via folder `htdocs` atau `artisan serve`.
 
 ## Akun Demo
 
@@ -134,7 +141,22 @@ php artisan test
 
 ## Screenshot
 
-*(lampirkan screenshot dashboard, form check-in, dan laporan di folder `docs/` atau di README bagian ini)*
+Tersimpan di `docs/screenshots/`:
+
+| File | Halaman |
+|---|---|
+| `01-login.png` | Login |
+| `02-dashboard-admin.png` | Dashboard Admin |
+| `08-dashboard-petugas.png` | Dashboard Petugas |
+| `03-kendaraan.png` | Data Kendaraan |
+| `04-area-parkir.png` | Area Parkir |
+| `05-transaksi-parkir.png` | Transaksi Parkir (sedang parkir) |
+| `06-riwayat.png` | Riwayat Transaksi |
+| `07-laporan.png` | Laporan |
+
+## Dokumentasi Tambahan
+
+- Naskah presentasi video demo (15–20 menit): `docs/video-script.md`
 
 ## Link
 
