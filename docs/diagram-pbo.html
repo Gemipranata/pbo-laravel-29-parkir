@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Arsitektur PBO — Sistem Manajemen Parkir</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+  body { background:#f4f6f5; padding:32px; color:#1f2d2a; }
+  .page { max-width:1360px; margin:0 auto; }
+
+  header { text-align:center; margin-bottom:28px; }
+  header h1 { color:#14532d; font-size:34px; letter-spacing:.5px; }
+  header p  { color:#5b6b66; font-size:16px; margin-top:6px; }
+  .badge { display:inline-block; background:#facc15; color:#422006; font-weight:700;
+           border-radius:20px; padding:4px 18px; font-size:14px; margin-top:10px; }
+
+  /* ===== ALUR ARSITEKTUR ===== */
+  .layers { display:flex; flex-direction:column; gap:14px; margin-bottom:30px; }
+  .layer { border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:16px;
+           box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .layer .tag { min-width:130px; font-weight:800; font-size:15px; text-align:center;
+                border-radius:10px; padding:8px 6px; color:#fff; }
+  .layer .boxes { display:flex; flex-wrap:wrap; gap:10px; flex:1; }
+  .box { background:#fff; border:1px solid #d7e0dc; border-radius:9px; padding:8px 12px;
+         font-size:13px; font-weight:600; color:#234; }
+  .box small { display:block; font-weight:400; color:#7a8a85; font-size:11px; }
+  .l-routes  { background:#e8f5ec; } .l-routes  .tag { background:#16a34a; }
+  .l-ctrl    { background:#fef9c3; } .l-ctrl    .tag { background:#ca8a04; color:#422006; }
+  .l-serv    { background:#e0f2fe; } .l-serv    .tag { background:#0284c7; }
+  .l-domain  { background:#ede9fe; } .l-domain  .tag { background:#7c3aed; }
+  .l-model   { background:#ffedd5; } .l-model   .tag { background:#ea580c; }
+  .l-view    { background:#fce7f3; } .l-view    .tag { background:#db2777; }
+
+  .arrow { text-align:center; color:#14532d; font-size:22px; font-weight:700; margin:-6px 0; }
+
+  /* ===== ALUR PROSES ===== */
+  .flow { background:#fff; border-radius:14px; padding:18px 22px; margin-bottom:30px;
+          box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .flow h2 { color:#14532d; font-size:19px; margin-bottom:14px; }
+  .steps { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .step { background:#14532d; color:#fff; border-radius:10px; padding:9px 14px; font-size:13px; font-weight:600; }
+  .step.alt { background:#facc15; color:#422006; }
+  .step .ex { display:block; font-weight:400; font-size:11px; opacity:.85; }
+  .step-arrow { color:#14532d; font-weight:800; font-size:18px; }
+
+  /* ===== GRID 14 MATERI ===== */
+  h2.section { color:#14532d; font-size:22px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:26px; }
+  .materi { background:#fff; border-radius:12px; padding:12px 14px; box-shadow:0 2px 8px rgba(0,0,0,.06);
+            border-top:4px solid #16a34a; }
+  .materi h3 { font-size:13px; color:#14532d; margin-bottom:6px; }
+  .materi p  { font-size:11.5px; color:#41524d; line-height:1.45; }
+  .materi code { background:#f0f4f1; border-radius:5px; padding:1px 5px; font-size:10.5px;
+                 color:#7c3aed; font-family:Consolas,monospace; }
+
+  footer { text-align:center; color:#7a8a85; font-size:12px; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Sistem Manajemen Parkir — Arsitektur PBO</h1>
+  <p>GEMI PRANATA · NPM 2025606601034 · Kelas 3A · Tema 29 · Laravel 9 + PHP 8.5 + MySQL</p>
+  <span class="badge">14 MATERI PBO TERIMPLEMENTASI</span>
+</header>
+
+<!-- ===== LAPISAN ARSITEKTUR ===== -->
+<div class="layers">
+  <div class="layer l-routes">
+    <div class="tag">ROUTES</div>
+    <div class="boxes">
+      <div class="box">web.php<small>auth, role middleware</small></div>
+      <div class="box">api tidak dipakai<small>—</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="layer l-ctrl">
+    <div class="tag">CONTROLLERS</div>
+    <div class="boxes">
+      <div class="box">LoginController<small>autentikasi</small></div>
+      <div class="box">DashboardController<small>statistik + grafik</small></div>
+      <div class="box">VehicleController<small>CRUD kendaraan</small></div>
+      <div class="box">ParkingAreaController<small>CRUD area</small></div>
+      <div class="box">ParkingRateController<small>CRUD tarif</small></div>
+      <div class="box">TicketController<small>check-in/out</small></div>
+      <div class="box">ReportController<small>laporan + cetak</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="layer l-serv">
+    <div class="tag">SERVICES</div>
+    <div class="boxes">
+      <div class="box">ParkingTransactionService<small>checkIn() · checkOut() · DB::transaction</small></div>
+      <div class="box">ParkingCapacityManager<small>deteksi slot · tolak area penuh · peringatan 80%</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="layer l-domain">
+    <div class="tag">DOMAIN PBO</div>
+    <div class="boxes">
+      <div class="box">ParkingVehicle<small>abstract class</small></div>
+      <div class="box">TwoWheeler / FourWheeler<small>inheritance + polymorphism</small></div>
+      <div class="box">ParkingFeeCalculator<small>final · implements interface</small></div>
+      <div class="box">TariffCalculatorInterface<small>kontrak hitung biaya</small></div>
+      <div class="box">TracksLifecycle / FormatsCurrency<small>traits</small></div>
+      <div class="box">4 Custom Exceptions<small>area penuh, tiket ganda, dst</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="layer l-model">
+    <div class="tag">MODELS + DB</div>
+    <div class="boxes">
+      <div class="box">User · Vehicle · ParkingArea<small>hasMany / belongsTo</small></div>
+      <div class="box">ParkingTicket · ParkingRate · Payment<small>relasi lengkap + FK</small></div>
+      <div class="box">MySQL db_pbo_parkir<small>6 tabel</small></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="layer l-view">
+    <div class="tag">VIEWS</div>
+    <div class="boxes">
+      <div class="box">Blade + Bootstrap 5<small>sidebar hijau, aksen kuning, Bahasa Indonesia</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ALUR SMART PARKING ===== -->
+<div class="flow">
+  <h2>Alur Smart Parking Management</h2>
+  <div class="steps">
+    <div class="step">Check-in<small>nopol → domain object</small></div>
+    <div class="step-arrow">→</div>
+    <div class="step">Validasi tiket ganda<small>VehicleAlreadyParkedException</small></div>
+    <div class="step-arrow">→</div>
+    <div class="step">Deteksi slot otomatis<small>ParkingCapacityManager</small></div>
+    <div class="step-arrow">→</div>
+    <div class="step alt">Tolak bila penuh<small>ParkingAreaFullException</small></div>
+    <div class="step-arrow">→</div>
+    <div class="step">Buat tiket unik<small>TKT-YYYYMMDD-XXXX</small></div>
+    <div class="step-arrow">→</div>
+    <div class="step">Check-out → biaya otomatis<small>durasi × tarif + lembur</small></div>
+    <div class="step-arrow">→</div>
+    <div class="step">Payment lunas<small>slot kembali kosong</small></div>
+  </div>
+</div>
+
+<!-- ===== 14 MATERI ===== -->
+<h2 class="section">Pemetaan 14 Materi PBO ke Kode</h2>
+<div class="grid">
+  <div class="materi"><h3>1. Class &amp; Object</h3><p>6 custom class: <code>ParkingVehicle</code>, <code>TwoWheeler</code>, <code>FourWheeler</code>, <code>ParkingFeeCalculator</code>, <code>ParkingTransactionService</code>, <code>ParkingCapacityManager</code></p></div>
+  <div class="materi"><h3>2. Property &amp; Method</h3><p>Properti <code>private/protected</code> + method bisnis: <code>getTariffCategory()</code>, <code>describe()</code>, <code>availableSlots()</code></p></div>
+  <div class="materi"><h3>3. Constructor &amp; Destructor</h3><p><code>__construct</code> validasi properti; <code>__destruct</code> + trait mencatat siklus hidup objek ke Log</p></div>
+  <div class="materi"><h3>4. Encapsulation</h3><p>Setter tervalidasi menolak nopol kosong, tipe kendaraan salah, nama pemilik kosong — tanpa properti public</p></div>
+  <div class="materi"><h3>5. Inheritance</h3><p><code>TwoWheeler</code> &amp; <code>FourWheeler</code> extends <code>ParkingVehicle</code> — mewarisi constructor, getter, trait</p></div>
+  <div class="materi"><h3>6. Polymorphism</h3><p><code>getTariffCategory()</code>, <code>describe()</code>, <code>estimatedSlotSize()</code> di-override → tarif motor ≠ mobil otomatis</p></div>
+  <div class="materi"><h3>7. Abstraction</h3><p><code>abstract class ParkingVehicle</code> + 2 abstract method memaksa subclass mendefinisikan perilaku</p></div>
+  <div class="materi"><h3>8. Interface</h3><p><code>TariffCalculatorInterface</code> ← diimplementasi <code>ParkingFeeCalculator</code> (kontrak hitung biaya)</p></div>
+  <div class="materi"><h3>9. Static, Final, Trait</h3><p><code>final class</code> kalkulator, static <code>fromModel()</code>, trait <code>TracksLifecycle</code> + <code>FormatsCurrency</code></p></div>
+  <div class="materi"><h3>10. Exception Handling</h3><p>4 custom exception: <code>ParkingAreaFull</code>, <code>VehicleAlreadyParked</code>, <code>TicketNotFound</code>, <code>InvalidTransaction</code></p></div>
+  <div class="materi"><h3>11. Relasi Objek &amp; DB</h3><p><code>ParkingVehicle::fromModel()</code> + relasi Eloquent Vehicle→Ticket→Payment→Area</p></div>
+  <div class="materi"><h3>12. MVC &amp; Service Layer</h3><p>Routes → Controllers → Services → Domain → Models → Views; controller bersih dari logika bisnis</p></div>
+  <div class="materi"><h3>13. Testing</h3><p>PHPUnit: 29 test (unit domain + feature transaksi/auth) — semua PASS</p></div>
+  <div class="materi"><h3>14. Publikasi</h3><p>GitHub repo, README, 8 screenshot, naskah video demo, commit history bertahap</p></div>
+</div>
+
+<footer>Sistem Manajemen Parkir · Tema 29 · Tugas Besar PBO · github.com/Gemipranata/pbo-laravel-29-parkir</footer>
+
+</div>
+</body>
+</html>
