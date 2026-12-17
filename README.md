@@ -2,9 +2,9 @@
 
 Aplikasi website **Sistem Manajemen Parkir** yang dibangun dengan Laravel untuk mengelola aktivitas parkir kendaraan — meliputi pencatatan kendaraan masuk/keluar, perhitungan tarif otomatis, manajemen area parkir, pembayaran, dan laporan.
 
-- **Mahasiswa:** GEMIPRANATA
-- **NPM:** `................` *(isi sendiri)*
-- **Kelas:** `................` *(isi sendiri)*
+- **Mahasiswa:** GEMI PRANATA
+- **NPM:** `2025606601034` *(isi sendiri)*
+- **Kelas:** `3 A` *(isi sendiri)*
 - **Tema Tugas Besar PBO:** 29
 - **Framework:** Laravel 9.52 (PHP 8.0)
 - **Database:** MySQL (`db_pbo_parkir`)
